@@ -52,7 +52,7 @@ spec:
   
       restartPolicy: Always
       imagePullSecrets:
-        - name:  pull-secret-exchange
+        - name: pull-secret-exchange
 ---
 apiVersion: v1
 kind: Service
