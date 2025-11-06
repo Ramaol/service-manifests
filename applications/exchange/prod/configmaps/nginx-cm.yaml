@@ -7,7 +7,7 @@ data:
   default.conf: |
     server {
         listen 80;
-        server_name _;
+        server_name exchange.shirberenj.ir;
 
         location /static/ {
             alias /vol/static/;
