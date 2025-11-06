@@ -5,3 +5,4 @@ metadata:
   namespace: crypto-currency-exchange-stage
 data:
   DEBUG: "True"
+  ALLOWED_HOSTS: "localhost,127.0.0.1,exchange.com"

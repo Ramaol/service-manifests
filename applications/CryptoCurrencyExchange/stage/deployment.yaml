@@ -30,7 +30,7 @@ spec:
             cd /app/Exchange  &&
             python3 manage.py collectstatic --noinput &&
             python3 manage.py migrate --noinput && 
-            exec gunicorn core.wsgi:application --bind 0.0.0.0:8000
+            gunicorn Exchange.wsgi:application --bind 0.0.0.0:8000
 
         resources:
           requests:
@@ -53,3 +53,19 @@ spec:
       restartPolicy: Always
       imagePullSecrets:
         - name:  pull-secret-exchange
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: exchange
+  namespace: crypto-currency-exchange-stage
+spec:
+  selector:
+    app: exchange
+  type: ClusterIP
+  ports:
+  - name: exchange
+    protocol: TCP
+    port: 80
+    targetPort: 8000
+---
