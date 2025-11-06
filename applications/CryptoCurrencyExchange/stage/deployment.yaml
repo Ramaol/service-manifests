@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: exchange
-        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/stage:v9
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/stage:v10
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh", "-c"]
         args:
