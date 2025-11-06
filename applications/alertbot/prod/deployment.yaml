@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: alertbot
-        image: registry.gitlab.com/devops2215521/alertbot/prod:v3
+        image: registry.gitlab.com/devops2215521/alertbot/prod:v5
         imagePullPolicy: IfNotPresent
         resources:
           requests:
