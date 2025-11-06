@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exchange
+  namespace: crypto-currency-exchange-stage
+  labels:
+    app: exchange
+spec:
+  selector:
+    matchLabels:
+      app: exchange
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: exchange
+    spec:
+      containers:
+      - name: exchange
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/stage:v8
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            cd /app/Exchange  &&
+            python3 manage.py collectstatic --noinput &&
+            python3 manage.py migrate --noinput && 
+            exec gunicorn core.wsgi:application --bind 0.0.0.0:8000
+
+        resources:
+          requests:
+            cpu: 300m
+            memory: 500Mi
+          limits:
+            cpu: 300m
+            memory: 500Mi
+     
+        envFrom:
+          - secretRef:
+              name: exchange-secret   # Inject all keys from Secret as env vars
+          - configMapRef:
+              name: exchange-cm
+
+        ports:
+        - containerPort: 8000
+          name: http
+  
+      restartPolicy: Always
+      imagePullSecrets:
+        - name:  pull-secret-exchange
