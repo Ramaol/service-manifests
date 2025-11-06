@@ -6,3 +6,4 @@ metadata:
 data:
   DEBUG: "True"
   ALLOWED_HOSTS: "exchange.shirberenj.ir"
+  CSRF_TRUSTED_ORIGINS: "https://exchange.shirberenj.ir"
