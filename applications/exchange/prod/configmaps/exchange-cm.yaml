@@ -2,7 +2,7 @@ kind: ConfigMap
 apiVersion: v1
 metadata:
   name: exchange-cm
-  namespace: crypto-currency-exchange-stage
+  namespace: exchange-prod
 data:
   DEBUG: "True"
-  ALLOWED_HOSTS: "localhost,127.0.0.1,exchange.com"
+  ALLOWED_HOSTS: "exchange.shirberenj.ir"
