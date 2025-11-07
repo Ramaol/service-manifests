@@ -26,7 +26,7 @@ spec:
       
       initContainers:
       - name: init-tasks
-        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v25
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v26
         command:
           - /bin/sh
           - -c
@@ -41,7 +41,7 @@ spec:
 
       containers:
       - name: exchange
-        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v25
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v26
         imagePullPolicy: IfNotPresent
         command: ["/bin/sh", "-c"]
         args:
