@@ -4,6 +4,6 @@ metadata:
   name: exchange-cm
   namespace: exchange-prod
 data:
-  DEBUG: "True"
+  DEBUG: "False"
   ALLOWED_HOSTS: "exchange.shirberenj.ir,localhost,127.0.0.1,.svc.cluster.local,*"
   CSRF_TRUSTED_ORIGINS: "https://exchange.shirberenj.ir"
