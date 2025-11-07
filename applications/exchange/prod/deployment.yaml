@@ -20,6 +20,19 @@ spec:
       labels:
         app: exchange
     spec:
+      initContainers:
+      - name: copy-default-media
+        image: your-django-image:latest  # همون ایمیج اصلی پروژه
+        command:
+          - /bin/sh
+          - -c
+          - |
+            echo "Copying default media files..."
+            cp -r /app/Exchange/media/* /mnt/media/ || true
+        volumeMounts:
+          - name: media-volume
+            mountPath: /mnt/media
+            
       containers:
       - name: exchange
         image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v17
@@ -34,11 +47,11 @@ spec:
 
         resources:
           requests:
-            cpu: 300m
-            memory: 500Mi
+            cpu: 1000m
+            memory: 1Gi
           limits:
-            cpu: 300m
-            memory: 500Mi
+            cpu: 2000m
+            memory: 2Gi
      
         envFrom:
           - secretRef:
@@ -63,10 +76,10 @@ spec:
 
         resources:
           requests:
-            cpu: 300m
+            cpu: 500m
             memory: 500Mi
           limits:
-            cpu: 300m
+            cpu: 1000m
             memory: 500Mi
 
         volumeMounts:
