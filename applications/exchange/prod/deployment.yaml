@@ -20,15 +20,21 @@ spec:
       labels:
         app: exchange
     spec:
+      
+      securityContext:
+        fsGroup: 1000
+      
       initContainers:
-      - name: copy-default-media
-        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v19
+      - name: init-tasks
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v18
         command:
           - /bin/sh
           - -c
           - |
             echo "Copying default media files..."
             cp -r /app/Exchange/media/* /app/temp-media/ || true
+            chmod -R 777 /app/temp-media || true
+
         volumeMounts:
           - name: media-volume
             mountPath: /app/temp-media
