@@ -28,10 +28,10 @@ spec:
           - -c
           - |
             echo "Copying default media files..."
-            cp -r /app/Exchange/media/* /mnt/media/ || true
+            cp -r /app/Exchange/media/* /app/temp-media/ || true
         volumeMounts:
           - name: media-volume
-            mountPath: /mnt/media
+            mountPath: /app/temp-media
 
       containers:
       - name: exchange
@@ -46,9 +46,6 @@ spec:
             gunicorn Exchange.wsgi:application --bind 0.0.0.0:8000
 
         resources:
-          requests:
-            cpu: 500m
-            memory: 1Gi
           limits:
             cpu: 1000m
             memory: 2Gi
@@ -75,9 +72,6 @@ spec:
           - containerPort: 80
 
         resources:
-          requests:
-            cpu: 500m
-            memory: 500Mi
           limits:
             cpu: 1000m
             memory: 500Mi
