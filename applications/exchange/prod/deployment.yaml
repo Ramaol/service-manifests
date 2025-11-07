@@ -22,7 +22,7 @@ spec:
     spec:
       initContainers:
       - name: copy-default-media
-        image: your-django-image:latest  # همون ایمیج اصلی پروژه
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v17
         command:
           - /bin/sh
           - -c
@@ -32,7 +32,7 @@ spec:
         volumeMounts:
           - name: media-volume
             mountPath: /mnt/media
-            
+
       containers:
       - name: exchange
         image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v17
