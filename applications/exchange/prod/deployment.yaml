@@ -70,6 +70,9 @@ spec:
           failureThreshold: 3
 
         resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
           limits:
             cpu: 1000m
             memory: 2Gi
@@ -96,6 +99,9 @@ spec:
           - containerPort: 80
 
         resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
           limits:
             cpu: 1000m
             memory: 500Mi
@@ -127,6 +133,8 @@ kind: Service
 metadata:
   name: exchange
   namespace: exchange-prod
+  labels:
+    app: exchange
 spec:
   selector:
     app: exchange
