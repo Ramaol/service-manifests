@@ -26,7 +26,7 @@ spec:
       
       initContainers:
       - name: init-tasks
-        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v18
+        image: registry.gitlab.com/devops2215521/cryptocurrencyexchange/prod:v19
         command:
           - /bin/sh
           - -c
