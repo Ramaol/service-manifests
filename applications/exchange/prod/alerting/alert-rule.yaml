@@ -1,0 +1,95 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: exchange-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: exchange-app.rules
+      rules:
+        
+        - alert: HighLoginErrorRate
+          expr: |
+            sum(rate(django_http_responses_total_by_status_view_method_total{view="login",method="POST",status=~"4..|5.."}[5m]))
+            /
+            sum(rate(django_http_responses_total_by_status_view_method_total{view="login",method="POST"}[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High error rate on login POST endpoint"
+            description: "More than 5% of login POST requests are failing in the last 5 minutes."
+
+        - alert: HighErrorRatePerView
+          expr: |
+            sum by (view) (
+              rate(django_http_responses_total_by_status_view_method_total{status=~"4..|5.."}[5m])
+            )
+            /
+            sum by (view) (
+              rate(django_http_responses_total_by_status_view_method_total[5m])
+            ) > 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High error rate for view {{ $labels.view }}"
+            description: "More than 5% of requests to view {{ $labels.view }} are failing in the last 5 minutes."
+
+
+        - alert: ExchangeHighRequestLatency
+          expr: histogram_quantile(0.95, sum(rate(django_http_requests_latency_including_middlewares_seconds_bucket[5m])) by (le)) > 1
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High request latency in exchange app"
+            description: "95th percentile request latency is > 1s for more than 5 minutes."
+
+        - alert: ExchangeHighErrorRate
+          expr: sum(rate(django_http_responses_total_by_status_total{status=~"5.."}[5m]))
+                / sum(rate(django_http_responses_total_by_status_total[5m])) > 0.05
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: "High error rate in Django app"
+            description: "More than 5% of requests are returning 5xx responses."
+
+        - alert: ExchangeHighCPU
+          expr: rate(process_cpu_seconds_total{service="exchange"}[5m]) * 100 > 80
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High CPU usage for Django process"
+            description: "CPU usage > 80% for 5 minutes."
+
+        - alert: DjangoHighMemory
+          expr: process_resident_memory_bytes{service="exchange"} > 2e8
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High memory usage for Django process"
+            description: "Resident memory > 200MB for 5 minutes."
+
+        # 5. Python GC backlog (many uncollectable objects)
+        - alert: DjangoGCUncollectableObjects
+          expr: python_gc_objects_uncollectable_total{service="exchange"} > 100
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Many uncollectable objects in Python GC"
+            description: "Python GC uncollectable objects exceeded 100."
+
+        # 6. Python GC collections spike (many collections in short period)
+        - alert: ExchangeGCCollectionsSpike
+          expr: increase(python_gc_collections_total{service="exchange"}[5m]) > 1000
+          for: 5m
+          labels:
+            severity: info
+          annotations:
+            summary: "High number of Python GC collections"
+            description: "GC collections increased by more than 1000 in last 5 minutes."
